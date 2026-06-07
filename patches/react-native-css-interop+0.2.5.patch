@@ -1,0 +1,40 @@
+diff --git a/node_modules/react-native-css-interop/dist/metro/index.js b/node_modules/react-native-css-interop/dist/metro/index.js
+index 6ea4a69..b2fea38 100644
+--- a/node_modules/react-native-css-interop/dist/metro/index.js
++++ b/node_modules/react-native-css-interop/dist/metro/index.js
+@@ -153,29 +153,14 @@ function emitHasteFileChange(filePath, debug) {
+     try {
+         const modifiedTime = Date.now();
+         haste.emit("change", {
+-            eventsQueue: [
+-                {
+-                    filePath,
+-                    metadata: {
+-                        modifiedTime: Date.now(),
+-                        size: 1,
+-                        type: "virtual",
+-                    },
+-                    type: "change",
+-                },
+-            ],
+-            get rootDir() {
+-                const rootDir = fileSystem?.lookup("");
+-                (0, assert_1.default)(rootDir?.exists && typeof rootDir.realPath === "string");
+-                return rootDir.realPath;
+-            },
+             changes: {
+-                addedDirectories: EMPTY_SET,
+-                removedDirectories: EMPTY_SET,
+-                addedFiles: EMPTY_SET,
+-                removedFiles: EMPTY_SET,
+-                changedFiles: new Set([[filePath, { isSymlink: false, modifiedTime }]]),
++                addedDirectories: new Set(),
++                removedDirectories: new Set(),
++                addedFiles: [],
++                modifiedFiles: [[filePath, { isSymlink: false, modifiedTime: Date.now() }]],
++                removedFiles: [],
+             },
++            rootDir: "",
+         });
+     }
+     catch (error) {
